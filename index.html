@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111116">
+  <title>Daily Notes</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">PERSONAL PRODUCTIVITY</p>
+        <h1>Daily Notes<span>.</span></h1>
+        <p class="subtitle">Atur hari ini, satu kegiatan dalam satu waktu.</p>
+      </div>
+      <div class="today-chip" id="todayLabel"></div>
+    </header>
+
+    <section class="stats" aria-label="Ringkasan kegiatan">
+      <article class="stat-card"><span>Total kegiatan</span><strong id="totalCount">0</strong></article>
+      <article class="stat-card"><span>Belum selesai</span><strong id="pendingCount">0</strong></article>
+      <article class="stat-card"><span>Selesai</span><strong id="doneCount">0</strong></article>
+      <article class="stat-card progress-card">
+        <div class="progress-heading"><span>Progres hari ini</span><strong id="progressText">0%</strong></div>
+        <div class="progress-track"><div id="progressBar"></div></div>
+      </article>
+    </section>
+
+    <section class="panel composer">
+      <div class="section-heading">
+        <div><p class="eyebrow">CATAT SESUATU</p><h2 id="formHeading">Tambah kegiatan</h2></div>
+      </div>
+      <form id="taskForm">
+        <label class="field task-field">
+          <span>Nama kegiatan</span>
+          <input id="taskInput" type="text" placeholder="Contoh: Selesaikan laporan kuliah..." maxlength="120" required>
+        </label>
+        <div class="form-row">
+          <label class="field">
+            <span>Tanggal</span>
+            <input id="dateInput" type="date" required>
+          </label>
+          <label class="field">
+            <span>Prioritas</span>
+            <select id="priorityInput">
+              <option value="biasa">Biasa</option>
+              <option value="urgent">Urgent</option>
+              <option value="ingat">Perlu diingat</option>
+            </select>
+          </label>
+          <button class="primary-button" id="submitButton" type="submit">＋ Tambah kegiatan</button>
+          <button class="ghost-button hidden" id="cancelEdit" type="button">Batal</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="list-section">
+      <div class="list-heading">
+        <div><p class="eyebrow">DAFTAR HARIAN</p><h2>Kegiatanmu</h2></div>
+        <span class="task-total" id="visibleCount">0 kegiatan</span>
+      </div>
+      <div class="toolbar">
+        <label class="search-box"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Cari kegiatan..."></label>
+        <select id="dateFilter" aria-label="Filter tanggal">
+          <option value="all">Semua tanggal</option>
+          <option value="today">Hari ini</option>
+          <option value="upcoming">Mendatang</option>
+          <option value="overdue">Terlambat</option>
+        </select>
+        <select id="priorityFilter" aria-label="Filter prioritas">
+          <option value="all">Semua prioritas</option>
+          <option value="urgent">Urgent</option>
+          <option value="biasa">Biasa</option>
+          <option value="ingat">Perlu diingat</option>
+        </select>
+        <select id="statusFilter" aria-label="Filter status">
+          <option value="all">Semua status</option>
+          <option value="pending">Belum selesai</option>
+          <option value="done">Selesai</option>
+        </select>
+      </div>
+      <div id="taskList" class="task-list" aria-live="polite"></div>
+      <div id="emptyState" class="empty-state">
+        <div class="empty-icon">✦</div>
+        <h3>Belum ada kegiatan</h3>
+        <p>Tambahkan kegiatan pertamamu melalui form di atas.</p>
+      </div>
+    </section>
+    <footer>Daily Notes <span>•</span> Data tersimpan otomatis di browser ini.</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
